@@ -1,0 +1,60 @@
+{
+  "title": "Prediction Markets Unified Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Prediction Market Venues",
+      "type": "array",
+      "description": "Select which prediction market venues to query in real time.",
+      "default": ["kalshi", "manifold", "polymarket"],
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["kalshi", "manifold", "polymarket"]
+      }
+    },
+    "query": {
+      "title": "Keyword Filter (optional)",
+      "type": "string",
+      "description": "Case-insensitive keyword filter applied to market titles/questions (e.g., 'Fed', 'Bitcoin', 'AI', 'Election'). Leave empty for all active markets.",
+      "default": "",
+      "editor": "textfield"
+    },
+    "maxMarketsPerSource": {
+      "title": "Max Markets per Venue",
+      "type": "integer",
+      "description": "Maximum number of markets to fetch per venue (1–200).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "minVolume": {
+      "title": "Minimum Volume Filter",
+      "type": "number",
+      "description": "Exclude markets with total volume below this threshold.",
+      "default": 0,
+      "minimum": 0
+    },
+    "excludeParlays": {
+      "title": "Exclude Multi-Leg Parlays (Kalshi MVE)",
+      "type": "boolean",
+      "description": "Filter out Kalshi multi-event parlay legs to focus on clean single-event markets.",
+      "default": true
+    },
+    "detectArbitrage": {
+      "title": "Detect Cross-Venue Divergence / Arbitrage Signals",
+      "type": "boolean",
+      "description": "Run token-similarity matching across venues to surface probability divergences.",
+      "default": true
+    },
+    "minDivergencePct": {
+      "title": "Minimum Probability Divergence (%)",
+      "type": "number",
+      "description": "Minimum absolute YES probability gap (in percentage points, e.g. 5 = 5%) to emit a cross-venue signal.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 90
+    }
+  }
+}

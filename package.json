@@ -1,0 +1,15 @@
+{
+  "name": "prediction-markets-intel-actor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Apify Pay-Per-Event Actor for unified Kalshi, Manifold, and Polymarket odds, liquidity, and cross-venue arbitrage intelligence.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test_engine.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+{
+  "events": {
+    "market-record": {
+      "eventTitle": "Normalized Market Record",
+      "eventDescription": "Charged per normalized prediction market record pushed to the dataset.",
+      "eventPriceUsd": 0.002
+    },
+    "arbitrage-signal": {
+      "eventTitle": "Cross-Venue Arbitrage / Divergence Signal",
+      "eventDescription": "Charged per cross-venue probability divergence signal detected.",
+      "eventPriceUsd": 0.005
+    }
+  }
+}

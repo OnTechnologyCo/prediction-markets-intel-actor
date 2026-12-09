@@ -1,0 +1,52 @@
+{
+  "actorSpecification": 1,
+  "name": "prediction-markets-intel-actor",
+  "title": "Prediction Markets Unified Intelligence (Kalshi, Manifold, Polymarket)",
+  "description": "Fast, zero-browser API intelligence actor that extracts normalized real-time odds, spreads, volume, and cross-venue arbitrage signals from Kalshi, Manifold Markets, and Polymarket.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Prediction Markets Dataset",
+      "views": {
+        "overview": {
+          "title": "Markets Overview",
+          "transformation": {
+            "fields": [
+              "recordType",
+              "source",
+              "marketId",
+              "title",
+              "yesProb",
+              "spread",
+              "volume",
+              "volume24h",
+              "closeTime",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "recordType": { "label": "Type", "format": "text" },
+              "source": { "label": "Venue", "format": "text" },
+              "marketId": { "label": "Market ID", "format": "text" },
+              "title": { "label": "Question / Title", "format": "text" },
+              "yesProb": { "label": "YES Prob", "format": "number" },
+              "spread": { "label": "Spread", "format": "number" },
+              "volume": { "label": "Volume", "format": "number" },
+              "volume24h": { "label": "24h Vol", "format": "number" },
+              "closeTime": { "label": "Close Time", "format": "date" },
+              "url": { "label": "URL", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
